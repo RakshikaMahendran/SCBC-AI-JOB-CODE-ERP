@@ -30,3 +30,5 @@ dist-ssr
 
 # Firebase debug logs
 *-debug.log
+.vercel
+.env*
