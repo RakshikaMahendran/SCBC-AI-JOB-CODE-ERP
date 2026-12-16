@@ -496,12 +496,12 @@ export default function SettingsPage() {
 
           <div className="col-md-4">
             <div className="field">
-              <label htmlFor="asTinRegex">TIN Validation Regex</label>
+              <label htmlFor="asTinRegex">TIN Validation (fixed)</label>
               <input
                 id="asTinRegex"
                 type="text"
                 value={appForm.tinPattern || ''}
-                onChange={(e) => setAppForm({ ...appForm, tinPattern: e.target.value })}
+                readOnly
               />
             </div>
           </div>

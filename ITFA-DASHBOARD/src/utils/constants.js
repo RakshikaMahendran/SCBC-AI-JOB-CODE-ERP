@@ -57,8 +57,8 @@ export const DEFAULT_SETTINGS = {
   defaultAssessmentYear: '2025/2026',
   currency: 'LKR',
   roundingMode: 'nearest', // 'nearest' | 'floor' | 'none'
-  tinPattern: '^\\d{10}$',
-  tinRuleDescription: 'Must be exactly 10 digits',
+  tinPattern: '^\\d{9}$',
+  tinRuleDescription: 'TIN Number must contain exactly 9 digits.',
   vtinPattern: '^[A-Za-z0-9-]{6,15}$',
   vtinRuleDescription: 'Optional; 6 to 15 alphanumeric characters if provided',
   maxUploadSizeMB: 10,

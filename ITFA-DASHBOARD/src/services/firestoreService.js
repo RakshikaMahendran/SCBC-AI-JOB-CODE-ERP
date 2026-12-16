@@ -24,6 +24,7 @@ import {
   normalizeTIN,
   safeYearSlug,
 } from '../utils/formatters';
+import { isValidTIN } from '../utils/validators';
 
 function requireDb() {
   if (!isFirebaseConfigured || !db) {
@@ -283,6 +284,10 @@ export async function checkDuplicateClient({ tinNumber, nicNumber, excludeId = n
 
 export async function saveClient(clientData, existingId = null, actorStaff = null) {
   const database = requireDb();
+  if (!isValidTIN(clientData.tinNumber)) {
+    throw new Error('TIN Number must contain exactly 9 digits.');
+  }
+
   const conflicts = await checkDuplicateClient({
     tinNumber: clientData.tinNumber,
     nicNumber: clientData.nicNumber,
@@ -639,7 +644,12 @@ export async function getAppSettings() {
   if (!isFirebaseConfigured || !db) return DEFAULT_SETTINGS;
   const snap = await getDoc(doc(db, COLLECTIONS.SETTINGS, 'app_settings'));
   if (!snap.exists()) return DEFAULT_SETTINGS;
-  return { ...DEFAULT_SETTINGS, ...snap.data() };
+  return {
+    ...DEFAULT_SETTINGS,
+    ...snap.data(),
+    tinPattern: DEFAULT_SETTINGS.tinPattern,
+    tinRuleDescription: DEFAULT_SETTINGS.tinRuleDescription,
+  };
 }
 
 export async function saveAppSettings(settingsData, staff = null) {
@@ -649,6 +659,8 @@ export async function saveAppSettings(settingsData, staff = null) {
     {
       ...DEFAULT_SETTINGS,
       ...settingsData,
+      tinPattern: DEFAULT_SETTINGS.tinPattern,
+      tinRuleDescription: DEFAULT_SETTINGS.tinRuleDescription,
       updatedAt: serverTimestamp(),
       updatedByStaffName: staff?.fullName || 'Unselected Staff',
     },

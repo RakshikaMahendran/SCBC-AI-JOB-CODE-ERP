@@ -147,9 +147,13 @@ export default function TaxpayerFormPage() {
               <input
                 id="tinNumber"
                 type="text"
+                inputMode="numeric"
+                maxLength={9}
                 value={form.tinNumber}
-                onChange={(e) => setField('tinNumber', e.target.value)}
-                placeholder="10-digit TIN"
+                onChange={(e) =>
+                  setField('tinNumber', e.target.value.replace(/\D/g, '').slice(0, 9))
+                }
+                placeholder="9-digit TIN"
               />
               {errors.tinNumber && <p className="err">{errors.tinNumber}</p>}
             </div>

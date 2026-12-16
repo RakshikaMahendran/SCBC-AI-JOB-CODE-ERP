@@ -9,15 +9,9 @@ export function isValidNIC(nic) {
   return NIC_REGEX.test(String(nic || '').trim());
 }
 
-export function isValidTIN(tin, settings = DEFAULT_SETTINGS) {
-  const val = String(tin || '').trim();
-  if (!val) return false;
-  try {
-    const regex = new RegExp(settings?.tinPattern || DEFAULT_SETTINGS.tinPattern);
-    return regex.test(val);
-  } catch {
-    return /^\d{10}$/.test(val);
-  }
+export function isValidTIN(tin) {
+  const val = String(tin || '');
+  return /^\d{9}$/.test(val);
 }
 
 export function isValidVTIN(vtin, settings = DEFAULT_SETTINGS) {
@@ -58,8 +52,8 @@ export function validateTaxpayerForm(data, settings = DEFAULT_SETTINGS) {
 
   if (!String(data.tinNumber || '').trim()) {
     errors.tinNumber = 'TIN Number is required.';
-  } else if (!isValidTIN(data.tinNumber, settings)) {
-    errors.tinNumber = settings?.tinRuleDescription || 'TIN must match the configured 10-digit rule.';
+  } else if (!isValidTIN(data.tinNumber)) {
+    errors.tinNumber = 'TIN Number must contain exactly 9 digits.';
   }
 
   if (String(data.vtinNumber || '').trim() && !isValidVTIN(data.vtinNumber, settings)) {
@@ -92,6 +86,10 @@ export function validateFilingForSubmit({
   settings = DEFAULT_SETTINGS,
 }) {
   const errors = validateTaxpayerForm(personal, settings);
+
+  if (String(employment?.employerTin || '').trim() && !isValidTIN(employment.employerTin)) {
+    errors.employerTin = 'TIN Number must contain exactly 9 digits.';
+  }
 
   // Bank info required when refund is claimed
   const refundAmount = toNumber(calculation?.refundAmount);
