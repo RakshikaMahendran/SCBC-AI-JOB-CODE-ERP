@@ -13,6 +13,7 @@ import { deriveIncomeType, formatLKR, toNumber } from '../utils/formatters';
 import { calculateITFATax } from '../utils/taxCalculator';
 import {
   computeMissingItems,
+  isValidTIN,
   validateFilingForSubmit,
   validateTaxpayerForm,
 } from '../utils/validators';
@@ -275,10 +276,21 @@ export default function ITFAFilingFormPage() {
 
     if (actionType === 'save') {
       const pErrors = validateTaxpayerForm(personal, settings);
+      if (
+        String(employment.employerTin || '').trim() &&
+        !isValidTIN(employment.employerTin)
+      ) {
+        pErrors.employerTin = 'TIN Number must contain exactly 9 digits.';
+      }
       if (Object.keys(pErrors).length > 0) {
         setErrors(pErrors);
-        setActiveSection('A');
-        showFlash('Please resolve personal details validation errors before saving.', 'error');
+        setActiveSection(pErrors.employerTin ? 'B' : 'A');
+        showFlash(
+          pErrors.employerTin
+            ? 'Please resolve employment details validation errors before saving.'
+            : 'Please resolve personal details validation errors before saving.',
+          'error'
+        );
         return;
       }
     }
@@ -429,6 +441,8 @@ export default function ITFAFilingFormPage() {
         setActiveSection('G');
       } else if (submitErrors.taxRules) {
         setActiveSection('E');
+      } else if (submitErrors.employerTin) {
+        setActiveSection('B');
       } else {
         setActiveSection('A');
       }
@@ -580,11 +594,16 @@ export default function ITFAFilingFormPage() {
                 <input
                   id="pTin"
                   type="text"
+                  inputMode="numeric"
+                  maxLength={9}
                   value={personal.tinNumber}
                   onChange={(e) =>
-                    updateSectionField(setPersonal)('tinNumber', e.target.value)
+                    updateSectionField(setPersonal)(
+                      'tinNumber',
+                      e.target.value.replace(/\D/g, '').slice(0, 9)
+                    )
                   }
-                  placeholder="10 digits"
+                  placeholder="9 digits"
                 />
                 {errors.tinNumber && <p className="err">{errors.tinNumber}</p>}
               </div>
@@ -807,16 +826,22 @@ export default function ITFAFilingFormPage() {
               </div>
             </div>
             <div className="col-md-4">
-              <div className="field">
+              <div className={`field${errors.employerTin ? ' has-error' : ''}`}>
                 <label htmlFor="eEmployerTin">Employer TIN</label>
                 <input
                   id="eEmployerTin"
                   type="text"
+                  inputMode="numeric"
+                  maxLength={9}
                   value={employment.employerTin}
                   onChange={(e) =>
-                    updateSectionField(setEmployment)('employerTin', e.target.value)
+                    updateSectionField(setEmployment)(
+                      'employerTin',
+                      e.target.value.replace(/\D/g, '').slice(0, 9)
+                    )
                   }
                 />
+                {errors.employerTin && <p className="err">{errors.employerTin}</p>}
               </div>
             </div>
             <div className="col-md-4">
