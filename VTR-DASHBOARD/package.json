@@ -1,0 +1,32 @@
+{
+  "name": "vtr-vat-registration-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "VTR – VAT Registration Staff Dashboard (Corporate Legal Division, Sri Lanka)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "chart.js": "^4.4.7",
+    "firebase": "^11.10.0",
+    "lucide-react": "^0.475.0",
+    "react": "^18.3.1",
+    "react-chartjs-2": "^5.3.0",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.1.5"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^26.0.0",
+    "vite": "^6.0.11",
+    "vitest": "^3.0.5"
+  }
+}

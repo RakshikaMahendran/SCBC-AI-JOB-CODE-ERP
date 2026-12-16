@@ -1,0 +1,50 @@
+rules_version = '2';
+
+// ============================================================================
+// DEVELOPMENT-ONLY FIRESTORE RULES (FIREBASE EMULATOR SUITE)
+// ============================================================================
+// WARNING: This application intentionally has NO user authentication / login.
+// Manual staff identity selection is an operational label, NOT authentication.
+// Unrestricted or unauthenticated Firestore rules MUST NOT be deployed to
+// production with real client, financial, bank, or NIC data.
+//
+// Before any production deployment:
+// 1. Place this dashboard behind corporate VPN / Identity-Aware Proxy or
+//    Firebase Authentication + custom staff claims.
+// 2. Restrict every collection with request.auth != null and role checks.
+// 3. Enforce append-only auditLogs and registrationHistory server-side.
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /staff/{docId} {
+      allow read, write: if true;
+    }
+    match /companies/{docId} {
+      allow read, write: if true;
+    }
+    match /vtrApplications/{docId} {
+      allow read, write: if true;
+    }
+    match /documents/{docId} {
+      allow read, write: if true;
+    }
+    match /registrationHistory/{docId} {
+      allow read, create: if true;
+      allow update, delete: if false;
+    }
+    match /notifications/{docId} {
+      allow read, write: if true;
+    }
+    match /auditLogs/{docId} {
+      allow read, create: if true;
+      allow update, delete: if false;
+    }
+    match /settings/{docId} {
+      allow read, write: if true;
+    }
+    match /referenceCounters/{docId} {
+      allow read, write: if true;
+    }
+  }
+}
