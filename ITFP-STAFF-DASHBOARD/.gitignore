@@ -4,3 +4,8 @@ dist
 .env.local
 functions/node_modules
 *.log
+
+.vercel
+.env*
+
+!.env.demo

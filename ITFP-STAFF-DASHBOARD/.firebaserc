@@ -1,5 +1,7 @@
 {
   "projects": {
-    "default": "demo-itfp"
-  }
+    "default": "itfp-staff-dashboard"
+  },
+  "targets": {},
+  "etags": {}
 }

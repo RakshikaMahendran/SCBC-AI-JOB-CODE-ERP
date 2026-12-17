@@ -1,5 +1,19 @@
 # ITFP Staff Dashboard
 
+## Vercel demo mode
+
+Set `VITE_DEMO_MODE=true` in the Vercel project environment for the demonstration deployment. The demo build uses fictional customers and filings stored in browser `localStorage`; it does not initialize or call Firebase.
+
+```powershell
+npm run build:demo
+```
+
+This command is also suitable for local verification of the Vercel output. Local emulator development remains unchanged; set `VITE_DEMO_MODE=false` or leave it unset and keep `VITE_USE_EMULATORS=true` in `.env.local`.
+
+Demo records persist in the browser until local storage is cleared or the origin/storage is removed. Document previews and downloads use data URLs stored in localStorage. This has a browser quota (typically around 5 MB per origin), so the demo limits each file to 2 MB and the configured demo upload limit. Documents are not stored in Firebase Storage and cannot exceed browser storage limits.
+
+Tax rules in demo mode always remain unverified. The "Save & mark verified" control will report that demo rules remain unverified and cannot be used to mark a production tax rule verified.
+
 Internal React + Firebase dashboard for **annual individual income tax (ITFP)** filing in Sri Lanka. One filing per customer per **Assessment Year** (key = `TIN_YYYY-YYYY`). No login screens by design.
 
 ## Quick start

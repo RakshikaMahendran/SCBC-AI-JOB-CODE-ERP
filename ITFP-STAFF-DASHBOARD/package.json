@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:demo": "vite build --mode demo",
     "preview": "vite preview",
     "test": "node --test",
     "sync:functions": "node -e \"const fs=require('fs'); for(const f of ['money.js','tax.js','workflow.js','validators.js']) fs.copyFileSync('src/lib/'+f,'functions/lib/'+f)\"",

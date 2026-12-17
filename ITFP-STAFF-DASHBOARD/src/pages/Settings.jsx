@@ -19,8 +19,20 @@ export default function SettingsPage() {
     let r; try { r = JSON.parse(json); } catch { return toast('Rule JSON is invalid.', 'error'); }
     if (!r.assessmentYear || !Array.isArray(r.slabs) || !Number.isInteger(r.personalReliefCents)) return toast('Rule needs assessmentYear, slabs[] and integer personalReliefCents.', 'error');
     if (verify) { if (!r.sourceUrl) return toast('Add an official sourceUrl before verifying.', 'error'); if (!(await confirm('Confirm you have checked these figures against the official IRD source for this assessment year.'))) return;
-      r.verified = true; r.lastVerified = new Date().toISOString().slice(0, 10); } else { r.verified = false; r.lastVerified = null; }
-    await saveRule(sel, r); toast(verify ? 'Rule marked verified.' : 'Rule saved (unverified).', 'success'); load(); setJson(JSON.stringify(r, null, 2)); };
+      if (import.meta.env.VITE_DEMO_MODE === 'true') {
+        r.verified = false;
+        r.lastVerified = null;
+      } else {
+        r.verified = true;
+        r.lastVerified = new Date().toISOString().slice(0, 10);
+      }
+    } else { r.verified = false; r.lastVerified = null; }
+    await saveRule(sel, r);
+    toast(verify
+      ? (import.meta.env.VITE_DEMO_MODE === 'true' ? 'Demo mode: the rule remains unverified.' : 'Rule marked verified.')
+      : 'Rule saved (unverified).', 'success');
+    load();
+    setJson(JSON.stringify(r, null, 2)); };
   const cur = rules.find((r) => r.id === sel);
   return <><h1>Settings</h1>
     <div className="glass"><h2>General</h2><div className="grid g3">

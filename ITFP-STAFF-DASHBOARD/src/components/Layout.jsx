@@ -7,11 +7,13 @@ const NAV = [['/', 'Dashboard', LayoutDashboard], ['/customers', 'Customers', Us
 
 export default function Layout() {
   const [open, setOpen] = useState(false);
+  const isDemo = import.meta.env.VITE_DEMO_MODE === 'true';
   return (
     <div className="shell">
       <header className="topbar">
         <button className="menu-btn" onClick={() => setOpen(!open)} aria-label="Menu"><Menu size={20} /></button>
         <strong className="brand">ITFP <span>Staff Dashboard</span></strong>
+        {isDemo && <small className="badge warn" style={{ marginRight: 10 }}>DEMO MODE – SAMPLE DATA ONLY</small>}
         <small className="muted right">Individual Tax Filing · Internal use</small>
       </header>
       <div className="portal">
